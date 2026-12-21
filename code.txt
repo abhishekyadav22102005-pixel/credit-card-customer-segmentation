@@ -1,0 +1,29 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.impute import SimpleImputer
+from sklearn.cluster import KMeans
+
+df = pd.read_csv(open("C:\\Users\\lenov\\Downloads\\CC GENERAL.csv", "rb"))
+
+x = df.loc[:, ["BALANCE", "PURCHASES", "CASH_ADVANCE", "CREDIT_LIMIT", "PAYMENTS"]]
+
+im = SimpleImputer()
+x_i =im.fit_transform(x)
+
+plt.scatter(x[:, 1], x[:, 2], color='r')
+plt.title("Sample Data Visualization")
+plt.xlabel("PURCHASES")
+plt.ylabel("CASH_ADVANCE")
+plt.show()
+
+model = KMeans (n_clusters=3, random_state=0)
+model.fit(x)
+
+print("Cluster labels:", model.labels_)
+
+plt.scatter(x[:, 2], x[:, 3], c=model.labels, cmap='viridis')
+plt.title("K-Means Clustering")
+plt.xlabel("CASH_ADVANCE")
+plt.ylabel("CREDIT_LIMIT")
+plt.show()
